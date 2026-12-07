@@ -1,0 +1,32 @@
+{
+  "pages": [
+    { "path": "pages/index/index", "style": { "navigationBarTitleText": "拾页" } },
+    { "path": "pages/book-list/book-list", "style": { "navigationBarTitleText": "书单" } },
+    { "path": "pages/stats/stats", "style": { "navigationBarTitleText": "统计" } },
+    { "path": "pages/profile/profile", "style": { "navigationBarTitleText": "我的" } },
+    { "path": "pages/book-detail/book-detail", "style": { "navigationBarTitleText": "书籍详情" } },
+    { "path": "pages/record-form/record-form", "style": { "navigationBarTitleText": "阅读记录" } },
+    { "path": "pages/add-book/add-book", "style": { "navigationBarTitleText": "添加书籍" } },
+    { "path": "pages/login/login", "style": { "navigationBarTitleText": "登录" } },
+    { "path": "pages/register/register", "style": { "navigationBarTitleText": "注册" } }
+  ],
+  "globalStyle": {
+    "navigationBarTextStyle": "black",
+    "navigationBarTitleText": "拾页",
+    "navigationBarBackgroundColor": "#FFF9F2",
+    "backgroundColor": "#FFF9F2"
+  },
+  "tabBar": {
+    "custom": true,
+    "color": "#999999",
+    "selectedColor": "#FF7A50",
+    "backgroundColor": "#FFFFFF",
+    "borderStyle": "white",
+    "list": [
+      { "pagePath": "pages/index/index", "text": "首页" },
+      { "pagePath": "pages/book-list/book-list", "text": "书单" },
+      { "pagePath": "pages/stats/stats", "text": "统计" },
+      { "pagePath": "pages/profile/profile", "text": "我的" }
+    ]
+  }
+}

@@ -1,0 +1,29 @@
+{
+    "name" : "拾页",
+    "appid" : "__UNI__6BF432E",
+    "description" : "校园阅读记录应用",
+    "versionName" : "1.0.0",
+    "versionCode" : "100",
+    "transformPx" : false,
+    "vueVersion" : "3",
+    "app-plus" : {
+        "usingComponents" : true,
+        "nvueStyleCompiler" : "uni-app",
+        "compilerVersion" : 3,
+        "distribute" : {
+            "android" : {
+                "packageName" : "com.readingrecord.app"
+            },
+            "ios" : {
+                "dSYMs" : false
+            }
+        }
+    },
+    "mp-weixin" : {
+        "appid" : null,
+        "setting" : {
+            "urlCheck" : false
+        },
+        "usingComponents" : true
+    }
+}
