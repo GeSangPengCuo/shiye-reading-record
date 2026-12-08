@@ -22,6 +22,15 @@
         <text>{{ todayChecked ? '今日已打卡' : '今日打卡' }}</text>
       </view>
 
+      <view class="assistant-entry" @click="goAssistant">
+        <text class="ae-icon">🤖</text>
+        <view class="ae-text">
+          <text class="ae-title">智能阅读助手</text>
+          <text class="ae-sub">问统计 · 写笔记 · 生成阅读计划</text>
+        </view>
+        <text class="ae-arrow">›</text>
+      </view>
+
       <view class="section-title">
         <text>正在阅读</text>
         <text class="more" @click="goList">全部书单</text>
@@ -104,6 +113,9 @@ export default {
     },
     goAddBook() {
       uni.navigateTo({ url: '/pages/add-book/add-book' })
+    },
+    goAssistant() {
+      uni.navigateTo({ url: '/pages/assistant/assistant' })
     },
     checkIn() {
       if (this.todayChecked) return
@@ -214,5 +226,37 @@ export default {
   overflow: hidden;
   text-overflow: ellipsis;
   max-width: 160rpx;
+}
+.assistant-entry {
+  display: flex;
+  align-items: center;
+  margin: 24rpx 0 8rpx;
+  padding: 24rpx 28rpx;
+  border-radius: 20rpx;
+  background: linear-gradient(135deg, #fff1e8, #ffe2d1);
+  border: 1rpx solid #ffd0b3;
+}
+.ae-icon {
+  font-size: 48rpx;
+  margin-right: 20rpx;
+}
+.ae-text {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+.ae-title {
+  font-size: 30rpx;
+  font-weight: 700;
+  color: #8a4a24;
+}
+.ae-sub {
+  font-size: 24rpx;
+  color: #b07a55;
+  margin-top: 6rpx;
+}
+.ae-arrow {
+  font-size: 44rpx;
+  color: #d08a5e;
 }
 </style>

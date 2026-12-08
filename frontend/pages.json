@@ -8,7 +8,9 @@
     { "path": "pages/record-form/record-form", "style": { "navigationBarTitleText": "阅读记录" } },
     { "path": "pages/add-book/add-book", "style": { "navigationBarTitleText": "添加书籍" } },
     { "path": "pages/login/login", "style": { "navigationBarTitleText": "登录" } },
-    { "path": "pages/register/register", "style": { "navigationBarTitleText": "注册" } }
+    { "path": "pages/register/register", "style": { "navigationBarTitleText": "注册" } },
+    { "path": "pages/assistant/assistant", "style": { "navigationBarTitleText": "智能助手" } },
+    { "path": "pages/library/library", "style": { "navigationBarTitleText": "资料库与笔记" } }
   ],
   "globalStyle": {
     "navigationBarTextStyle": "black",

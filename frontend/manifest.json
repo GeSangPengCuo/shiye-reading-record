@@ -2,8 +2,8 @@
     "name" : "拾页",
     "appid" : "__UNI__6BF432E",
     "description" : "校园阅读记录应用",
-    "versionName" : "1.0.0",
-    "versionCode" : "100",
+    "versionName" : "1.1.0",
+    "versionCode" : "110",
     "transformPx" : false,
     "vueVersion" : "3",
     "app-plus" : {
@@ -12,7 +12,7 @@
         "compilerVersion" : 3,
         "distribute" : {
             "android" : {
-                "packageName" : "com.readingrecord.app"
+                "packageName" : "com.anli.readingrecord"
             },
             "ios" : {
                 "dSYMs" : false

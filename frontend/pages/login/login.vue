@@ -38,7 +38,7 @@ export default {
         uni.showToast({ title: result.message, icon: 'none' })
         return
       }
-      store.setUser(result.user)
+      store.setUser(result.user, result.token)
       uni.showToast({ title: '登录成功', icon: 'success' })
       setTimeout(() => uni.navigateBack(), 600)
     },
