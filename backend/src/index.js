@@ -1,5 +1,6 @@
 const express = require('express')
 const cors = require('cors')
+const auth = require('./auth')
 
 const app = express()
 app.use(cors())
@@ -12,9 +13,10 @@ app.use((req, res, next) => {
 })
 
 app.use('/api/users', require('./routes/users'))
-app.use('/api/books', require('./routes/books'))
-app.use('/api/records', require('./routes/records'))
-app.use('/api/stats', require('./routes/stats'))
+// 业务数据按 req.user.id 隔离；过渡期用 optionalVerify 兼容未带 token 的旧版前端
+app.use('/api/books', auth.optionalVerify, require('./routes/books'))
+app.use('/api/records', auth.optionalVerify, require('./routes/records'))
+app.use('/api/stats', auth.optionalVerify, require('./routes/stats'))
 
 app.get('/api/health', (req, res) => {
   res.json({ code: 0, message: 'ok', data: { status: 'up' } })

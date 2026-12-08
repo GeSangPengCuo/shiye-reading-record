@@ -21,6 +21,7 @@ db.exec(`
   );
   CREATE TABLE IF NOT EXISTS books (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
+    user_id INTEGER NOT NULL DEFAULT 1,
     title TEXT NOT NULL,
     author TEXT,
     category TEXT,
@@ -33,6 +34,7 @@ db.exec(`
   );
   CREATE TABLE IF NOT EXISTS records (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
+    user_id INTEGER NOT NULL DEFAULT 1,
     book_id INTEGER NOT NULL,
     pages INTEGER DEFAULT 0,
     minutes INTEGER DEFAULT 0,
@@ -42,12 +44,30 @@ db.exec(`
   );
 `)
 
-const count = db.prepare('SELECT COUNT(*) AS c FROM books').get().c
-if (count === 0) {
-  const insert = db.prepare('INSERT INTO books (title, author, category, cover, status, rating, tags, summary) VALUES (?, ?, ?, ?, ?, ?, ?, ?)')
-  insert.run('小王子', '安托万·圣埃克苏佩里', '文学', '', 'reading', 9.0, '童话,哲学', '一本写给大人的童话，讲述小王子在星际间的旅行，以及对爱与责任的思考。')
-  insert.run('围城', '钱锺书', '文学', '', 'done', 8.8, '小说,经典', '以方鸿渐的婚姻与人生，写尽知识分子的困境与无奈。')
-  insert.run('人类简史', '尤瓦尔·赫拉利', '历史', '', 'want', 8.9, '历史,科普', '从认知革命到科学革命，重新审视人类如何走到今天。')
+// 旧库平滑迁移：补齐 user_id 列、回填到最早注册用户、建索引
+function ensureColumn(table, column, ddl) {
+  const cols = db.prepare(`PRAGMA table_info(${table})`).all()
+  if (!cols.some((c) => c.name === column)) {
+    db.exec(`ALTER TABLE ${table} ADD COLUMN ${ddl}`)
+  }
 }
+
+ensureColumn('books', 'user_id', 'user_id INTEGER NOT NULL DEFAULT 1')
+ensureColumn('records', 'user_id', 'user_id INTEGER NOT NULL DEFAULT 1')
+
+const firstUser = db.prepare('SELECT MIN(id) AS id FROM users').get()
+if (firstUser && firstUser.id !== 1) {
+  db.prepare('UPDATE books SET user_id = ? WHERE user_id = 1').run(firstUser.id)
+  db.prepare('UPDATE records SET user_id = ? WHERE user_id = 1').run(firstUser.id)
+}
+
+db.exec(`
+  CREATE INDEX IF NOT EXISTS idx_books_user ON books(user_id);
+  CREATE INDEX IF NOT EXISTS idx_records_user ON records(user_id);
+  CREATE INDEX IF NOT EXISTS idx_records_book ON records(book_id);
+`)
+
+// 示例书统一在新用户注册时写入（见 routes/users.js）；
+// 旧库已有数据通过上面的 user_id 回填保留，不在启动时重复播种。
 
 module.exports = db
